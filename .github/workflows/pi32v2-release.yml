@@ -55,7 +55,7 @@ jobs:
             compiler-rt/lib/builtins
       - uses: actions/checkout@v4
         with:
-          repository: jvitkauskas/pi32v2-isa
+          repository: tidelands/pi32v2-isa
           ref: ${{ env.PI32V2_ISA_REF }}
           path: pi32v2-isa
       - name: Tools (Linux)
