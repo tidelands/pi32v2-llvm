@@ -12,12 +12,12 @@ branch (@COMMIT@). Unofficial; not affiliated with JieLi or M-VAVE.
 
 Each unpacks to one directory, which can live anywhere: `bin/` has `clang`, `ld.lld` and the `llvm-` tools (on
 Linux and macOS also `pi32v2-clang`, `pi32v2-ld`, `pi32v2-objcopy`, ...). clang targets pi32v2 by default and
-links compiler-rt's builtins, with [pi32v2-isa](https://github.com/jvitkauskas/pi32v2-isa)'s runtime
+links compiler-rt's builtins, with [pi32v2-isa](https://github.com/tidelands/pi32v2-isa)'s runtime
 (@ISA@), by itself. The C library is [picolibc](https://github.com/picolibc/picolibc) and the C++ library LLVM's
 libc++, without exceptions and threads (`-fno-exceptions`). Firmware brings its own start-up code and linker script
 and links with `-nostartfiles`. `-ffast-math` and `pi32v2_copex.h` give fast sine, exponential, logarithm and other
 functions by the AC791N's CORDIC instruction. How to use it:
-[TOOLCHAIN.md](https://github.com/jvitkauskas/pi32v2-isa/blob/main/docs/TOOLCHAIN.md).
+[TOOLCHAIN.md](https://github.com/tidelands/pi32v2-isa/blob/main/docs/TOOLCHAIN.md).
 
 macOS marks downloads from a browser as quarantined; `xattr -dr com.apple.quarantine pi32v2-llvm-@VERSION@-macos-*`
 lets the unsigned tools run.
@@ -29,7 +29,7 @@ In GitHub Actions, pi32v2-isa's `setup-pi32v2` action downloads the package for 
 `bin/` on `PATH`:
 
 ```yaml
-- uses: jvitkauskas/pi32v2-isa/.github/actions/setup-pi32v2@main
+- uses: tidelands/pi32v2-isa/.github/actions/setup-pi32v2@main
   with:
     version: @TAG@
 ```

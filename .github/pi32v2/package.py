@@ -134,14 +134,14 @@ def notes(src, isa, prefix, name):
     (prefix / "README.txt").write_text(f"""pi32v2 LLVM toolchain ({name})
 
 clang, ld.lld and LLVM's binary tools for pi32v2, the CPU core of JieLi's AC79 chips (the AC791N in the M-VAVE
-FM-1 and SMK-37), from https://github.com/jvitkauskas/pi32v2-llvm. Unofficial; not affiliated with JieLi or M-VAVE.
+FM-1 and SMK-37), from https://github.com/tidelands/pi32v2-llvm. Unofficial; not affiliated with JieLi or M-VAVE.
 
 bin/ has {usage}, ld.lld and the llvm- tools{'' if WINDOWS else ' (also as pi32v2-objcopy, pi32v2-objdump, ...)'}.
 clang targets pi32v2 by default, links with ld.lld and finds compiler-rt's builtins (lib/clang/*/lib/pi32v2) by
 itself, with the C library (picolibc {libraries.PICOLIBC}) and the C++ library (libc++, for -fno-exceptions) in
 lib/clang-runtimes/pi32v2. Link firmware with -nostartfiles and its own start-up code and linker script (and -nolibc
 if it brings its own C library). Documentation:
-https://github.com/jvitkauskas/pi32v2-isa/blob/main/docs/TOOLCHAIN.md
+https://github.com/tidelands/pi32v2-isa/blob/main/docs/TOOLCHAIN.md
 
 Licence: LLVM's, Apache-2.0 with LLVM exceptions (LICENSE.TXT; libc++ also has LICENSE.libcxx.TXT). picolibc is under
 BSD-style licences (COPYING.picolibc, which programs linked with it must reproduce). The runtime functions from
